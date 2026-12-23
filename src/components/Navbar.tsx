@@ -174,23 +174,23 @@ export default function Navbar({ onSelectStandard }: NavbarProps) {
             </nav>
 
             {/* Mobile Quick Action Buttons */}
-            <div className="pt-4 border-t border-gray-100 space-y-3">
+            <div className="pt-4 border-t border-gray-100 flex flex-row items-center gap-2.5">
               <a
                 href="tel:+919496982826"
-                className="w-full flex items-center justify-center gap-2 bg-[#02b378] hover:bg-[#019966] text-white font-semibold text-sm py-3 rounded-xl shadow-md shadow-[#02b378]/20 transition-all"
+                className="flex-1 flex items-center justify-center gap-1.5 bg-[#02b378] hover:bg-[#019966] text-white font-semibold text-xs py-2.5 px-2.5 rounded-xl shadow-md shadow-[#02b378]/20 transition-all whitespace-nowrap"
               >
-                <Phone size={16} />
-                <span>Call Admission Helpline</span>
+                <Phone size={14} className="shrink-0" />
+                <span>Call Helpline</span>
               </a>
 
               <a
                 href="https://wa.me/919496982826?text=Hi%20A2%20Academy,%20I%20am%20inquiring%20about%20Maths%20tuition."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold text-sm py-3 rounded-xl shadow-xs transition-all"
+                className="flex-1 flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold text-xs py-2.5 px-2.5 rounded-xl shadow-xs transition-all whitespace-nowrap"
               >
-                <MessageCircle size={16} />
-                <span>Chat on WhatsApp</span>
+                <MessageCircle size={14} className="shrink-0" />
+                <span>WhatsApp</span>
               </a>
             </div>
           </div>

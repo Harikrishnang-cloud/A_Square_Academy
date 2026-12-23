@@ -18,7 +18,7 @@ export default function ServicesSection() {
       {/* 3 Services Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
         {/* Card 1: Active Green Card */}
-        <div className="bg-[#02b378] text-white rounded-2xl p-6 sm:p-7 shadow-xl shadow-[#02b378]/25 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#02b378]/35">
+        <div className="bg-[#02b378] text-white rounded-2xl p-5 sm:p-7 shadow-xl shadow-[#02b378]/25 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#02b378]/35">
           <div>
             <div className="w-12 h-12 rounded-lg bg-white/20 backdrop-blur-xs flex items-center justify-center text-white mb-6">
               <Layers size={24} strokeWidth={2.2} />
@@ -42,7 +42,7 @@ export default function ServicesSection() {
         </div>
 
         {/* Card 2: White Card with Blue Icon */}
-        <div className="bg-white rounded-2xl p-7 border border-gray-100 shadow-sm hover:shadow-xl hover:border-gray-200 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
+        <div className="bg-white rounded-2xl p-5 sm:p-7 border border-gray-100 shadow-sm hover:shadow-xl hover:border-gray-200 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
           <div>
             <div className="w-12 h-12 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
               <Monitor size={24} strokeWidth={2.2} />
@@ -66,7 +66,7 @@ export default function ServicesSection() {
         </div>
 
         {/* Card 3: White Card with Pink/Purple Icon */}
-        <div className="bg-white rounded-2xl p-7 border border-gray-100 shadow-sm hover:shadow-xl hover:border-gray-200 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
+        <div className="bg-white rounded-2xl p-5 sm:p-7 border border-gray-100 shadow-sm hover:shadow-xl hover:border-gray-200 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
           <div>
             <div className="w-12 h-12 rounded-lg bg-pink-50 text-pink-600 flex items-center justify-center mb-6">
               <LineChart size={24} strokeWidth={2.2} />

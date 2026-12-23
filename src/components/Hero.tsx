@@ -26,17 +26,17 @@ export default function Hero() {
           helping every student master Math with confidence.
         </p>
 
-        {/* CTA Buttons - Full width on small phones, inline on larger */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto mb-8 sm:mb-9">
+        {/* CTA Buttons - Side-by-side on mobile & desktop */}
+        <div className="flex flex-row items-center justify-center lg:justify-start gap-2.5 sm:gap-4 w-full sm:w-auto mb-8 sm:mb-9">
           <Link
             href="/courses"
-            className="w-full sm:w-auto text-center bg-[#02b378] hover:bg-[#019966] text-white font-semibold text-sm sm:text-[15px] px-8 sm:px-9 py-3 sm:py-3.5 rounded-lg shadow-lg shadow-[#02b378]/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#02b378]/40 cursor-pointer"
+            className="flex-1 sm:flex-none text-center bg-[#02b378] hover:bg-[#019966] text-white font-semibold text-xs sm:text-[15px] px-4 sm:px-9 py-2.5 sm:py-3.5 rounded-lg shadow-lg shadow-[#02b378]/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#02b378]/40 cursor-pointer whitespace-nowrap"
           >
             Get Started
           </Link>
           <Link
             href="/courses"
-            className="w-full sm:w-auto text-center bg-[#e8faf2] hover:bg-[#d6f6e8] text-[#02b378] font-semibold text-sm sm:text-[15px] px-7 sm:px-8 py-3 sm:py-3.5 rounded-lg transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+            className="flex-1 sm:flex-none text-center bg-[#e8faf2] hover:bg-[#d6f6e8] text-[#02b378] font-semibold text-xs sm:text-[15px] px-4 sm:px-8 py-2.5 sm:py-3.5 rounded-lg transition-all duration-200 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
           >
             Explore Courses
           </Link>

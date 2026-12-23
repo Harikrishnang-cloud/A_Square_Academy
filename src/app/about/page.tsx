@@ -158,32 +158,32 @@ export default function AboutPage() {
             into lasting confidence and top exam results.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
+          <div className="flex flex-row items-center justify-center gap-2.5 sm:gap-4">
             <Link
               href="/courses"
-              className="inline-flex items-center justify-center gap-2 bg-[#02b378] hover:bg-[#019966] text-white font-semibold text-sm px-6 py-3 rounded-lg shadow-md shadow-[#02b378]/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#02b378]/35"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 bg-[#02b378] hover:bg-[#019966] text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-6 py-2.5 sm:py-3 rounded-lg shadow-md shadow-[#02b378]/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#02b378]/35 whitespace-nowrap"
             >
-              <span>Explore Our Courses</span>
-              <ChevronRight size={16} />
+              <span>Explore Courses</span>
+              <ChevronRight size={15} />
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 bg-[#e8faf2] hover:bg-[#d5f5e7] text-[#02b378] font-semibold text-sm px-6 py-3 rounded-lg border border-emerald-200/70 transition-all duration-200 hover:-translate-y-0.5"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 bg-[#e8faf2] hover:bg-[#d5f5e7] text-[#02b378] font-semibold text-xs sm:text-sm px-3.5 sm:px-6 py-2.5 sm:py-3 rounded-lg border border-emerald-200/70 transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
             >
-              <span>Book a Free Trial Class</span>
+              <span>Book Free Trial</span>
             </Link>
           </div>
         </section>
 
         {/* Impact Stats Strip */}
-        <section aria-label="Academy Achievements" className="mb-16 sm:mb-20">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <section aria-label="Academy Achievements" className="mb-12 sm:mb-20">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {STATS.map((stat) => {
               const Icon = stat.icon;
               return (
                 <div
                   key={stat.label}
-                  className="bg-white/95 rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-start gap-4"
+                  className="bg-white/95 rounded-2xl p-3.5 sm:p-6 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4"
                 >
                   <div
                     className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${stat.badgeClass}`}

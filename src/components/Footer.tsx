@@ -42,22 +42,22 @@ export default function Footer() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto shrink-0">
+            <div className="flex flex-row items-center justify-center gap-2.5 sm:gap-3 w-full sm:w-auto shrink-0">
               <a
                 href="https://wa.me/919496982826?text=Hello%20A2%20Academy,%20I%20am%20interested%20in%20Mathematics%20tuition."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto text-center justify-center inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-lg shadow-md shadow-[#25D366]/25 transition-all hover:-translate-y-0.5"
+                className="flex-1 sm:flex-none text-center justify-center inline-flex items-center gap-1.5 sm:gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs sm:text-sm font-semibold px-3 sm:px-5 py-2.5 rounded-lg shadow-md shadow-[#25D366]/25 transition-all hover:-translate-y-0.5 whitespace-nowrap"
               >
-                <FaWhatsapp className="w-4 h-4" />
+                <FaWhatsapp className="w-4 h-4 shrink-0" />
                 <span>WhatsApp Helpline</span>
               </a>
               <Link
                 href="/contact"
-                className="w-full sm:w-auto text-center justify-center inline-flex items-center gap-2 bg-[#182233] hover:bg-black text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-lg shadow-xs transition-all hover:-translate-y-0.5"
+                className="flex-1 sm:flex-none text-center justify-center inline-flex items-center gap-1.5 sm:gap-2 bg-[#182233] hover:bg-black text-white text-xs sm:text-sm font-semibold px-3 sm:px-5 py-2.5 rounded-lg shadow-xs transition-all hover:-translate-y-0.5 whitespace-nowrap"
               >
                 <span>Book Free Trial</span>
-                <HiOutlineArrowRight className="w-4 h-4 text-[#02b378]" />
+                <HiOutlineArrowRight className="w-4 h-4 text-[#02b378] shrink-0" />
               </Link>
             </div>
           </div>

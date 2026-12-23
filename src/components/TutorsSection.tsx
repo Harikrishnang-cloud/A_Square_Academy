@@ -79,7 +79,7 @@ export default function TutorsSection() {
       </div>
 
       {/* 4 Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-7">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-7">
         {TUTORS.map((tutor) => {
           const isActive = activeTutorId === tutor.id;
           // Fallback initials if image is empty
@@ -95,7 +95,7 @@ export default function TutorsSection() {
               key={tutor.id}
               tabIndex={0}
               onClick={() => setActiveTutorId(isActive ? null : tutor.id)}
-              className="group relative overflow-hidden border border-gray-100 bg-[#F9FAFB] shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 aspect-[3/4] min-h-[320px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#02b378]"
+              className="group relative overflow-hidden border border-gray-100 bg-[#F9FAFB] shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 aspect-[3/4] min-h-[210px] sm:min-h-[320px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#02b378]"
             >
               {/* Full-bleed Teacher Image / Initials Background */}
               {tutor.image ? (
