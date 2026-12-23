@@ -191,16 +191,10 @@ export default function ContactPage() {
                 </p>
                 <div className="space-y-0.5">
                   <a
-                    href="tel:+919876543210"
+                    href="tel:+919496982826"
                     className="block text-sm font-bold text-[#02b378] hover:underline"
                   >
-                    +91 98765 43210
-                  </a>
-                  <a
-                    href="tel:+919444412345"
-                    className="block text-sm font-bold text-[#02b378] hover:underline"
-                  >
-                    +91 94444 12345
+                    +91 94969 82826
                   </a>
                 </div>
               </div>

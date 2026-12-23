@@ -2,14 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Clock, Star } from "lucide-react";
+import { ArrowUpRight, Phone, Star } from "lucide-react";
 
 interface PopularClass {
   id: string;
   category: string;
   title: string;
   description: string;
-  
   image: string;
   rating: number;
   reviewsCount: string;
@@ -17,6 +16,7 @@ interface PopularClass {
   instructorAvatar: string;
   enrolledCount: string;
   price: string;
+  offerPrice?: string;
 }
 
 const popularClasses: PopularClass[] = [
@@ -29,9 +29,10 @@ const popularClasses: PopularClass[] = [
     rating: 4.9,
     reviewsCount: "1,420",
     instructorName: "Anjana S",
-    instructorAvatar: "",
+    instructorAvatar: "/Teachers/anjana.png",
     enrolledCount: "250+ Enrolled",
     price: "₹499",
+    offerPrice: "Call for your offer",
   },
   {
     id: "class-engineering-math",
@@ -45,6 +46,7 @@ const popularClasses: PopularClass[] = [
     instructorAvatar: "",
     enrolledCount: "180+ Enrolled",
     price: "₹999",
+    offerPrice: "Call for your offer",
   },
   {
     id: "class-12th-higher-secondary",
@@ -54,10 +56,11 @@ const popularClasses: PopularClass[] = [
     image: "/course-blueprint.jpg",
     rating: 4.9,
     reviewsCount: "1,251",
-    instructorName: "Anjana S",
-    instructorAvatar: "",
+    instructorName: "Hari Krishnan G",
+    instructorAvatar: "/Teachers/Harikrishnan.png",
     enrolledCount: "220+ Enrolled",
-    price: "₹199",
+    price: "₹699",
+     offerPrice: "Call for your offer",
   },
 ];
 
@@ -142,7 +145,7 @@ export default function PopularClassesSection() {
               {/* Bottom Instructor & Price bar */}
               <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="relative w-8 h-8 rounded-full overflow-hidden bg-gray-200 shrink-0">
+                  <div className="relative w-12 h-12 rounded-full overflow-hidden bg-gray-200 shrink-0">
                     {course.instructorAvatar ? (
                       <Image
                         src={course.instructorAvatar}
@@ -158,18 +161,33 @@ export default function PopularClassesSection() {
                     )}
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-xs font-bold text-gray-900 leading-tight">
+                    <span className="text-sm font-bold text-gray-900 leading-tight">
                       {course.instructorName}
                     </span>
-                    <span className="text-[10.5px] text-gray-400 leading-tight">
+                    <span className="text-[10.5px] text-gray-600 leading-tight">
                       {course.enrolledCount}
                     </span>
                   </div>
                 </div>
 
-                <div className="text-base sm:text-lg font-extrabold text-[#02b378]">
-                  {course.price}
-                </div>
+                {course.offerPrice ? (
+                  <div className="flex flex-col items-end text-right">
+                    <span className="text-[11px] text-gray-400 line-through leading-none mb-1">
+                      {course.price}
+                    </span>
+                    <a
+                      href="tel:+919496982826"
+                      className="inline-flex items-center gap-1 rounded-md bg-emerald-50 hover:bg-[#02b378] text-[#02b378] hover:text-white border border-emerald-200/80 px-2.5 py-1 text-[11px] font-bold transition-colors whitespace-nowrap"
+                    >
+                      <Phone size={11} />
+                      <span>{course.offerPrice}</span>
+                    </a>
+                  </div>
+                ) : (
+                  <div className="text-base sm:text-lg font-extrabold text-[#02b378]">
+                    {course.price}
+                  </div>
+                )}
               </div>
             </div>
           </div>

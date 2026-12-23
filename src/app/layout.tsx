@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   authors: [{ name: "A² Academy Kerala" }],
   creator: "A² Academy",
   publisher: "A² Academy",
-  metadataBase: new URL("https://asquareacademy.in"),
+  metadataBase: new URL("https://a2academy.online"),
   alternates: {
     canonical: "/",
   },
@@ -37,16 +37,25 @@ export const metadata: Metadata = {
     title: "A² Academy | Premier Mathematics Tuition Academy in Kerala",
     description:
       "Join Kerala's top-rated mathematics coaching for SSLC, +1, +2 (State & CBSE) and KTU Engineering Mathematics. Expert mentors, comprehensive mock tests, and 100% pass guarantee.",
-    url: "https://asquareacademy.in",
+    url: "https://a2academy.online",
     siteName: "A² Academy Kerala",
     locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/a2-academy-logo.png",
+        width: 512,
+        height: 512,
+        alt: "A² Academy Kerala Mathematics Tuition",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "A² Academy | Best Mathematics Tuition in Kerala",
     description:
       "Kerala's trusted mathematics coaching for SSLC, Plus Two DHSE, and KTU B.Tech Engineering Maths.",
+    images: ["/a2-academy-logo.png"],
   },
   robots: {
     index: true,
@@ -70,8 +79,8 @@ export default function RootLayout({
     "@type": "EducationalOrganization",
     name: "A² Academy - Mathematics Tuition Kerala",
     alternateName: "A Square Mathematics Academy",
-    url: "https://asquareacademy.in",
-    logo: "https://asquareacademy.in/a2-academy-logo.png",
+    url: "https://a2academy.online",
+    logo: "https://a2academy.online/a2-academy-logo.png",
     description:
       "Premier mathematics tuition academy in Kerala providing specialized coaching for SSLC, Plus One, Plus Two (DHSE/CBSE), and KTU Engineering Mathematics.",
     address: {
@@ -83,8 +92,8 @@ export default function RootLayout({
       "@type": "AdministrativeArea",
       name: "Kerala",
     },
-    telephone: "+91-9876543210",
-    sameAs: ["https://wa.me/919876543210"],
+    telephone: "+91-9496982826",
+    sameAs: ["https://wa.me/919496982826"],
   };
 
   return (

@@ -20,39 +20,39 @@ const TUTORS: Tutor[] = [
     role: "Lead Math Faculty & Founder",
     experience: "14+ Years Exp",
     bio: "14+ years experience mentoring 3,000+ board students. Expert in Calculus, Geometry, and Competitive problem-solving.",
-    image: "",
+    image: "/Teachers/anjana.png",
     twitter: "https://twitter.com",
     linkedin: "https://linkedin.com",
   },
   {
     id: "Abhijith",
-    name: "Abhijith",
+    name: "Abhijith T U",
     role: "Head of Engineering Mathematics",
     experience: "10+ Years Exp",
     bio: "Former University Professor with doctoral research in Applied Mathematics. Master of M1/M2/M3 & Transform Calculus.",
-    image: "",
+    image: "/Teachers/abhijith.png",
     twitter: "https://twitter.com",
     linkedin: "https://linkedin.com",
   },
   {
     id: "anand-mohan",
     name: "Anand Mohan",
-    role: "Senior Faculty – +1 & +2 Higher Secondary",
+    role: "Foundation & Olympiad Specialist",
     experience: "12+ Years Exp",
-    bio: "M.Sc. Mathematics Gold Medalist. Lead educator for CBSE, ICSE & State boards, with 98% distinction track record.",
+    bio: "M.Sc. Mathematics. Lead educator for CBSE, ICSE & State boards, with 98% distinction track record.",
     image: "",
     twitter: "https://twitter.com",
     linkedin: "https://linkedin.com",
   },
   {
-    id: "meera-krishnan",
-    name: "Meera Krishnan",
-    role: "Foundation & Olympiad Specialist",
+    id: "Hari-Krishnan",
+    name: "Hari Krishnan G",
+    role: "Senior Faculty +1 & +2 Higher Secondary",
     experience: "6+ Years Exp",
-    bio: "Certified Vedic Math trainer passionate about removing math fear in Classes 5–9 and building rock-solid basics.",
-    image: "",
+    bio: "M.Sc. Mathematics. Lead educator for CBSE, ICSE & State boards, with 98% distinction track record.",
+    image: "/Teachers/Harikrishnan.png",
     twitter: "https://twitter.com",
-    linkedin: "https://linkedin.com",
+    linkedin: "https://www.linkedin.com/in/harikrishnan-g-1315721b7/",
   },
 ];
 
@@ -89,81 +89,86 @@ export default function TutorsSection() {
           return (
             <div
               key={tutor.id}
-              className="group relative bg-[#F9FAFB] hover:bg-white p-6 sm:p-7 text-center transition-all duration-300 shadow-xs hover:shadow-xl hover:-translate-y-1.5 flex flex-col items-center"
+              tabIndex={0}
+              className="group relative overflow-hidden border border-gray-100 bg-[#F9FAFB] shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 aspect-[3/4] min-h-[320px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#02b378]"
             >
-              
-              {/* Avatar (Image or stylized initials placeholder) */}
-              <div className="relative w-20 h-20 sm:w-22 sm:h-22 mb-4 mt-1">
-                <div className="w-full h-full rounded-full overflow-hidden border-2 border-white shadow-xs ring-1 ring-slate-200/70 group-hover:ring-[#02b378]/50 transition-all duration-300">
-                  {tutor.image ? (
-                    <Image
-                      src={tutor.image}
-                      alt={tutor.name}
-                      width={96}
-                      height={96}
-                      unoptimized
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-emerald-100 to-emerald-50 text-[#02b378] font-bold text-xl sm:text-2xl select-none group-hover:scale-105 transition-transform duration-300">
-                      {initials}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Tutor Name */}
-              <h3 className="text-base sm:text-[17px] font-bold text-[#182233] tracking-tight group-hover:text-[#02b378] transition-colors duration-200">
-                {tutor.name}
-              </h3>
-
-              {/* Role */}
-              <p className="text-xs sm:text-[13px] font-medium text-[#02b378] mt-1 mb-2 line-clamp-1">
-                {tutor.role}
-              </p>
-
-              {/* Experience Pill Tag */}
-              {tutor.experience && (
-                <div className="mb-2.5">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-[11px] font-medium bg-emerald-50/80 text-emerald-800 border border-emerald-200/70">
-                    
-                    {tutor.experience}
-                  </span>
+              {/* Full-bleed Teacher Image / Initials Background */}
+              {tutor.image ? (
+                <Image
+                  src={tutor.image}
+                  alt={tutor.name}
+                  fill
+                  unoptimized
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105 group-hover:delay-200"
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#02b378]/15 via-emerald-50 to-[#182233]/10 text-[#02b378] font-extrabold text-5xl select-none pb-12">
+                  {initials}
                 </div>
               )}
 
-              {/* Short Bio */}
-              <p className="text-slate-500 text-xs sm:text-[12.5px] leading-relaxed mb-5 flex-1 line-clamp-3">
-                {tutor.bio}
-              </p>
+              {/* Bottom Gradient Scrim + Resting Name & Role */}
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#182233]/95 via-[#182233]/70 to-transparent pt-16 pb-5 px-5 text-left transition-opacity duration-300 group-hover:opacity-0 group-hover:delay-200 group-focus-within:opacity-0">
+                <h3 className="text-lg font-bold text-white tracking-tight">
+                  {tutor.name}
+                </h3>
+                <p className="text-xs sm:text-[13px] font-medium text-[#02b378] mt-0.5">
+                  {tutor.role}
+                </p>
+              </div>
 
-              {/* Social Icons */}
-              <div className="flex items-center justify-center gap-3 pt-2 text-slate-400">
-                {/* Twitter / X */}
-                <a
-                  href={tutor.twitter || "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${tutor.name} Twitter Profile`}
-                  className="p-1.5 rounded-full hover:text-[#02b378] hover:bg-emerald-50 transition-colors duration-200"
-                >
-                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.936 9.936 0 0024 4.59z" />
-                  </svg>
-                </a>
+              {/* Hover / Focus Complete Details Overlay (Reveals after 200ms delay) */}
+              <div className="absolute inset-0 bg-[#182233]/92 backdrop-blur-xs p-6 flex flex-col items-center justify-center text-center opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-hover:delay-200 group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-300">
+                <h3 className="text-lg font-bold text-white tracking-tight">
+                  {tutor.name}
+                </h3>
 
-                {/* LinkedIn */}
-                <a
-                  href={tutor.linkedin || "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${tutor.name} LinkedIn Profile`}
-                  className="p-1.5 rounded-full hover:text-[#02b378] hover:bg-emerald-50 transition-colors duration-200"
-                >
-                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                  </svg>
-                </a>
+                <p className="text-xs font-semibold text-[#02b378] mt-1 mb-3">
+                  {tutor.role}
+                </p>
+
+                {/* Experience Pill Tag */}
+                {tutor.experience && (
+                  <div className="mb-3">
+                    <span className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-xs text-[11px] font-small bg-[#02b378]/20 text-emerald-200 border border-[#02b378]/40">
+                      {tutor.experience}
+                    </span>
+                  </div>
+                )}
+
+                {/* Complete Bio */}
+                <p className="text-slate-200 text-xs sm:text-[13px] leading-relaxed mb-4">
+                  {tutor.bio}
+                </p>
+
+                {/* Social Icons */}
+                <div className="flex items-center justify-center gap-3 pt-1 text-slate-300">
+                  {/* Twitter / X */}
+                  <a
+                    href={tutor.twitter || "#"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${tutor.name} Twitter Profile`}
+                    className="p-2 rounded-full bg-white/10 hover:text-white hover:bg-[#02b378] transition-colors duration-200"
+                  >
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.936 9.936 0 0024 4.59z" />
+                    </svg>
+                  </a>
+
+                  {/* LinkedIn */}
+                  <a
+                    href={tutor.linkedin || "#"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${tutor.name} LinkedIn Profile`}
+                    className="p-2 rounded-full bg-white/10 hover:text-white hover:bg-[#02b378] transition-colors duration-200"
+                  >
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                    </svg>
+                  </a>
+                </div>
               </div>
             </div>
           );

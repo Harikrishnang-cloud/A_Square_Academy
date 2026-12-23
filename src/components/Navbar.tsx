@@ -46,7 +46,7 @@ export default function Navbar({ onSelectStandard }: NavbarProps) {
   const navLinks = [
     { label: "Home", href: "/" },
     { label: "Courses", href: "/courses" },
-    { label: "About us", href: "/#about" },
+    { label: "About us", href: "/about" },
     { label: "Contact us", href: "/contact" },
   ];
 
@@ -59,7 +59,7 @@ export default function Navbar({ onSelectStandard }: NavbarProps) {
             : "bg-transparent py-4 sm:py-5"
         }`}
       >
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-4">
+        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 flex items-center justify-between gap-3 sm:gap-4">
           {/* Brand Logo */}
           <Link
             href="/"
@@ -111,7 +111,7 @@ export default function Navbar({ onSelectStandard }: NavbarProps) {
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {/* Desktop / Tablet Call Button */}
             <a
-              href="tel:+919876543210"
+              href="tel:+919496982826"
               className="hidden sm:inline-flex items-center gap-2 bg-[#02b378] hover:bg-[#019966] text-white font-semibold text-[13px] sm:text-[14px] px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg shadow-md shadow-[#02b378]/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#02b378]/35 cursor-pointer whitespace-nowrap"
             >
               <Phone size={15} />
@@ -120,7 +120,7 @@ export default function Navbar({ onSelectStandard }: NavbarProps) {
 
             {/* Quick Call Icon button on extra small screens */}
             <a
-              href="tel:+919876543210"
+              href="tel:+919496982826"
               aria-label="Call A² Academy"
               className="sm:hidden w-9 h-9 rounded-lg bg-[#02b378] text-white flex items-center justify-center shadow-xs"
             >
@@ -176,7 +176,7 @@ export default function Navbar({ onSelectStandard }: NavbarProps) {
             {/* Mobile Quick Action Buttons */}
             <div className="pt-4 border-t border-gray-100 space-y-3">
               <a
-                href="tel:+919876543210"
+                href="tel:+919496982826"
                 className="w-full flex items-center justify-center gap-2 bg-[#02b378] hover:bg-[#019966] text-white font-semibold text-sm py-3 rounded-xl shadow-md shadow-[#02b378]/20 transition-all"
               >
                 <Phone size={16} />
@@ -184,7 +184,7 @@ export default function Navbar({ onSelectStandard }: NavbarProps) {
               </a>
 
               <a
-                href="https://wa.me/919876543210?text=Hi%20A2%20Academy,%20I%20am%20inquiring%20about%20Maths%20tuition."
+                href="https://wa.me/919496982826?text=Hi%20A2%20Academy,%20I%20am%20inquiring%20about%20Maths%20tuition."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold text-sm py-3 rounded-xl shadow-xs transition-all"

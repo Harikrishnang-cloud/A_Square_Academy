@@ -2,6 +2,7 @@
 
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import FaqSection from "@/components/FaqSection";
 import ServicesSection from "@/components/ServicesSection";
 import PopularClassesSection from "@/components/PopularClassesSection";
 import Partners from "@/components/Partners";
@@ -44,12 +45,14 @@ export default function Home() {
       </svg>
 
       <Navbar />
-      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-12">
         <Hero />
+        
         <ServicesSection />
         <PopularClassesSection />
         <Partners />
         <TutorsSection />
+        <FaqSection />
       </div>
       <Footer />
     </div>
