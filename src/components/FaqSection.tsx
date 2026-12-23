@@ -11,29 +11,39 @@ interface FaqItem {
 
 const FAQS: FaqItem[] = [
   {
-    question: "Which classes and syllabi does A² Academy cover in Kerala?",
+    question: "What is A² Academy and which classes do you teach?",
     answer:
-      "A² Academy offers specialized Mathematics tuition for Classes 5 to 10 (Kerala State SCERT/SSLC, CBSE, ICSE, and IGCSE), Higher Secondary (+1 and +2 DHSE Kerala & CBSE), Polytechnic (S1 & S2 Maths), B.Sc / M.Sc Mathematics, and KTU B.Tech Engineering Mathematics (MAT 101, MAT 102, MAT 201, and Discrete Mathematical Structures).",
+      "A² Academy is a specialized mathematics tuition academy in Kerala offering coaching for Classes 5 to 10 (Kerala State SCERT/SSLC, CBSE, ICSE, IGCSE), Plus One & Plus Two (DHSE & CBSE), Polytechnic (S1/S2), B.Sc/M.Sc Mathematics, and KTU B.Tech Engineering Mathematics (M1, M2, M3, Discrete).",
   },
   {
-    question: "Are classes available online across all districts in Kerala?",
+    question: "Are live interactive online classes available across Kerala and for Gulf NRI students?",
     answer:
-      "Yes. Students from all 14 districts in Kerala—including Thiruvananthapuram, Kochi (Ernakulam), Thrissur, Kozhikode, Kottayam, Palakkad, Malappuram, Kannur, and Gulf NRI batches—can attend live interactive online 1-on-1 or small smart-batch classes from home.",
+      "Yes. Students across all 14 districts of Kerala—including Thiruvananthapuram, Kollam, Kochi, Thrissur, and Kozhikode—as well as Gulf NRI students in the UAE, Oman, Qatar, Kuwait, Saudi Arabia, and Bahrain can join live interactive online classes.",
+  },
+  {
+    question: "Is one-to-one (1-on-1) online mathematics tuition available?",
+    answer:
+      "Yes. Alongside small smart batches, A² Academy provides personalized 1-on-1 online mathematics tuition and dedicated weekly doubt-clearing sessions tailored to each student's pace and syllabus.",
   },
   {
     question: "How does A² Academy help students who struggle with Mathematics?",
     answer:
-      "We focus on conceptual clarity before formulas using visual, step-by-step explanations. Every student receives dedicated 1-on-1 doubt-clearing sessions, weekly chapterwise mock tests, and past board/university question paper drills to remove math anxiety and build exam confidence.",
+      "We focus on conceptual clarity before formulas using visual, step-by-step explanations, chapterwise mock tests, and past board/university question paper drills to remove math anxiety and build exam confidence.",
   },
   {
-    question: "Can I book a free trial class before joining a batch?",
+    question: "What qualifications do the mathematics faculty have?",
     answer:
-      "Yes! We offer a free 1-on-1 trial class so students and parents can experience our teaching style, meet the faculty, and choose the right batch. You can book via our Contact page or call/WhatsApp us at +91 94969 82826.",
+      "Our faculty includes M.Sc. Mathematics educators, university rank holders, and former university faculty with doctoral research in Applied Mathematics and 6 to 14+ years of teaching experience.",
   },
   {
-    question: "Do you provide dedicated coaching for KTU B.Tech Engineering Maths (M1, M2, M3)?",
+    question: "Do you provide KTU B.Tech Engineering Maths (M1, M2, M3) coaching?",
     answer:
-      "Yes. Our Engineering Mathematics faculty—led by university rank holders and experienced professors—conducts syllabus-aligned coaching for KTU S1 (MAT 101), S2 (MAT 102), S3 (MAT 201), Discrete Mathematics, and supplementary/arrear exam preparation.",
+      "Yes. We offer syllabus-aligned coaching for KTU S1 (MAT 101), S2 (MAT 102), S3 (MAT 201), Discrete Mathematical Structures, and supplementary/arrear exam preparation.",
+  },
+  {
+    question: "How can students book a free trial class and enroll?",
+    answer:
+      "You can book a free 1-on-1 trial class through our Contact page or by calling/WhatsApping +91 94969 82826. After the demo session, our team recommends the ideal batch or 1-on-1 plan.",
   },
   {
     question: "How are parents updated on their child's progress?",
@@ -87,10 +97,10 @@ export default function FaqSection() {
       </div>
 
       <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-start">
-        {[FAQS.slice(0, 3), FAQS.slice(3, 6)].map((columnFaqs, colIdx) => (
+        {[FAQS.slice(0, 4), FAQS.slice(4, 8)].map((columnFaqs, colIdx) => (
           <div key={colIdx} className="space-y-3 sm:space-y-4">
             {columnFaqs.map((faq, itemIdx) => {
-              const index = colIdx * 3 + itemIdx;
+              const index = colIdx * 4 + itemIdx;
               const isOpen = openIndex === index;
               return (
                 <div

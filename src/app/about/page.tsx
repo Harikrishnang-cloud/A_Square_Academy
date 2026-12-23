@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import TutorsSection from "@/components/TutorsSection";
 import Footer from "@/components/Footer";
 import {
@@ -12,8 +13,6 @@ import {
   GraduationCap,
   HeartHandshake,
   LineChart,
-  MessageCircle,
-  Sparkles,
   Target,
   Users,
   ChevronRight,
@@ -143,6 +142,7 @@ export default function AboutPage() {
       <Navbar />
 
       <main className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-8">
+        <Breadcrumbs items={[{ label: "About Us", href: "/about" }]} />
         {/* Hero Header */}
         <section className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
           

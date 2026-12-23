@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import Footer from "@/components/Footer";
 import Partners from "@/components/Partners";
 import {
@@ -162,6 +163,7 @@ export default function ContactPage() {
       <Navbar />
 
       <main className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 py-6 sm:py-12">
+        <Breadcrumbs items={[{ label: "Contact Us", href: "/contact" }]} />
         {/* Page Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12 px-2">
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#182233] tracking-tight leading-tight">

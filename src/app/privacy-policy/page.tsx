@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import Footer from "@/components/Footer";
 import { ShieldCheck, Lock, Mail, Phone, ChevronRight } from "lucide-react";
 
@@ -27,6 +28,7 @@ export default function PrivacyPolicyPage() {
       <Navbar />
 
       <main className="relative z-10 mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-12">
+        <Breadcrumbs items={[{ label: "Privacy Policy", href: "/privacy-policy" }]} />
         {/* Header */}
         <section className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           

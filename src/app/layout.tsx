@@ -61,6 +61,12 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
   other: {
     "geo.region": "IN-KL",
     "geo.placename": "Kerala, India",
@@ -76,24 +82,83 @@ export default function RootLayout({
 }) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    name: "A² Academy - Mathematics Tuition Kerala",
-    alternateName: "A Square Mathematics Academy",
-    url: "https://a2academy.online",
-    logo: "https://a2academy.online/a2-academy-logo.png",
-    description:
-      "Premier mathematics tuition academy in Kerala providing specialized coaching for SSLC, Plus One, Plus Two (DHSE/CBSE), and KTU Engineering Mathematics.",
-    address: {
-      "@type": "PostalAddress",
-      addressRegion: "Kerala",
-      addressCountry: "IN",
-    },
-    areaServed: {
-      "@type": "AdministrativeArea",
-      name: "Kerala",
-    },
-    telephone: "+91-9496982826",
-    sameAs: ["https://wa.me/919496982826"],
+    "@graph": [
+      {
+        "@type": "EducationalOrganization",
+        "@id": "https://a2academy.online/#organization",
+        name: "A² Academy - Mathematics Tuition Kerala",
+        alternateName: ["A² Academy", "A Square Mathematics Academy"],
+        url: "https://a2academy.online",
+        logo: {
+          "@type": "ImageObject",
+          url: "https://a2academy.online/a2-academy-logo.png",
+        },
+        description:
+          "Specialized mathematics tuition academy in Kerala providing live online and offline coaching for Classes 5–10 (SSLC, CBSE, ICSE, IGCSE), Plus One & Plus Two (DHSE/CBSE), Polytechnic, Degree/PG, and KTU B.Tech Engineering Mathematics.",
+        email: "contact@asquareacademy.com",
+        telephone: "+91-9496982826",
+        address: {
+          "@type": "PostalAddress",
+          addressRegion: "Kerala",
+          addressCountry: "IN",
+        },
+        areaServed: [
+          { "@type": "AdministrativeArea", name: "Kerala" },
+          { "@type": "City", name: "Thiruvananthapuram" },
+          { "@type": "City", name: "Kollam" },
+          { "@type": "Country", name: "India" },
+          { "@type": "Country", name: "United Arab Emirates" },
+          { "@type": "Country", name: "Oman" },
+          { "@type": "Country", name: "Qatar" },
+          { "@type": "Country", name: "Kuwait" },
+          { "@type": "Country", name: "Saudi Arabia" },
+          { "@type": "Country", name: "Bahrain" },
+        ],
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: "+91-9496982826",
+          contactType: "admissions",
+          areaServed: ["IN", "AE", "OM", "QA", "KW", "SA", "BH"],
+          availableLanguage: ["English", "Malayalam"],
+        },
+        sameAs: ["https://wa.me/919496982826"],
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://a2academy.online/#website",
+        url: "https://a2academy.online",
+        name: "A² Academy",
+        publisher: {
+          "@id": "https://a2academy.online/#organization",
+        },
+        inLanguage: "en-IN",
+      },
+      {
+        "@type": "Person",
+        name: "Anjana S",
+        jobTitle: "Lead Math Faculty & Founder",
+        worksFor: { "@id": "https://a2academy.online/#organization" },
+      },
+      {
+        "@type": "Person",
+        name: "Abhijith T U",
+        jobTitle: "Head of Engineering Mathematics",
+        worksFor: { "@id": "https://a2academy.online/#organization" },
+      },
+      {
+        "@type": "Person",
+        name: "Anand Mohan",
+        jobTitle: "Foundation & Olympiad Specialist",
+        worksFor: { "@id": "https://a2academy.online/#organization" },
+      },
+      {
+        "@type": "Person",
+        name: "Hari Krishnan G",
+        jobTitle: "Senior Faculty +1 & +2 Higher Secondary",
+        worksFor: { "@id": "https://a2academy.online/#organization" },
+        sameAs: ["https://www.linkedin.com/in/harikrishnan-g-1315721b7/"],
+      },
+    ],
   };
 
   return (

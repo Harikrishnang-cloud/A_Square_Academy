@@ -1,6 +1,7 @@
 "use client";
 
 import Navbar from "@/components/Navbar";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import StandardsGrid from "@/components/StandardsGrid";
 import Footer from "@/components/Footer";
 import { CheckCircle } from "lucide-react";
@@ -27,9 +28,10 @@ export default function CoursesPage() {
       {/* Sticky Full-width Transparent/Frosted Navbar */}
       <Navbar />
 
-      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8">
+        <Breadcrumbs items={[{ label: "Courses", href: "/courses" }]} />
         {/* Course Page Header Banner */}
-        <section className="pt-4 sm:pt-8 pb-4 text-center max-w-5xl mx-auto">
+        <section className="pt-2 sm:pt-4 pb-4 text-center max-w-5xl mx-auto">
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#182233] tracking-tight leading-tight mb-3 sm:mb-4">
             Find the Right <span className="text-[#02b378]">Mathematics</span> Class for You
           </h1>
