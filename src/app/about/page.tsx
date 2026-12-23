@@ -55,7 +55,7 @@ const METHODOLOGY = [
     title: "Conceptual Clarity First",
     description:
       "We replace rote memorization with intuitive visual explanations and step-by-step logic so students understand the 'why' behind every formula.",
-    icon: Sparkles,
+    icon: Users,
     badgeClass: "bg-emerald-50 text-[#02b378]",
   },
   {

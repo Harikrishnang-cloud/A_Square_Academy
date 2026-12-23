@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 
 interface Tutor {
@@ -57,6 +58,8 @@ const TUTORS: Tutor[] = [
 ];
 
 export default function TutorsSection() {
+  const [activeTutorId, setActiveTutorId] = useState<string | null>(null);
+
   return (
     <section id="tutors" className="py-12 sm:py-20 relative z-10 scroll-mt-24" aria-labelledby="tutors-heading">
       {/* Section Header */}
@@ -78,6 +81,7 @@ export default function TutorsSection() {
       {/* 4 Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-7">
         {TUTORS.map((tutor) => {
+          const isActive = activeTutorId === tutor.id;
           // Fallback initials if image is empty
           const initials = tutor.name
             .split(" ")
@@ -90,7 +94,8 @@ export default function TutorsSection() {
             <div
               key={tutor.id}
               tabIndex={0}
-              className="group relative overflow-hidden border border-gray-100 bg-[#F9FAFB] shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 aspect-[3/4] min-h-[320px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#02b378]"
+              onClick={() => setActiveTutorId(isActive ? null : tutor.id)}
+              className="group relative overflow-hidden border border-gray-100 bg-[#F9FAFB] shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 aspect-[3/4] min-h-[320px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#02b378]"
             >
               {/* Full-bleed Teacher Image / Initials Background */}
               {tutor.image ? (
@@ -99,7 +104,9 @@ export default function TutorsSection() {
                   alt={tutor.name}
                   fill
                   unoptimized
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105 group-hover:delay-200"
+                  className={`object-cover object-top transition-transform duration-500 group-hover:scale-105 group-hover:delay-200 ${
+                    isActive ? "scale-105" : ""
+                  }`}
                 />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#02b378]/15 via-emerald-50 to-[#182233]/10 text-[#02b378] font-extrabold text-5xl select-none pb-12">
@@ -108,7 +115,11 @@ export default function TutorsSection() {
               )}
 
               {/* Bottom Gradient Scrim + Resting Name & Role */}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#182233]/95 via-[#182233]/70 to-transparent pt-16 pb-5 px-5 text-left transition-opacity duration-300 group-hover:opacity-0 group-hover:delay-200 group-focus-within:opacity-0">
+              <div
+                className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#182233]/95 via-[#182233]/70 to-transparent pt-16 pb-5 px-5 text-left transition-opacity duration-300 group-hover:opacity-0 group-hover:delay-200 group-focus-within:opacity-0 ${
+                  isActive ? "opacity-0" : ""
+                }`}
+              >
                 <h3 className="text-lg font-bold text-white tracking-tight">
                   {tutor.name}
                 </h3>
@@ -117,8 +128,14 @@ export default function TutorsSection() {
                 </p>
               </div>
 
-              {/* Hover / Focus Complete Details Overlay (Reveals after 200ms delay) */}
-              <div className="absolute inset-0 bg-[#182233]/92 backdrop-blur-xs p-6 flex flex-col items-center justify-center text-center opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-hover:delay-200 group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-300">
+              {/* Hover / Focus / Tap Complete Details Overlay (Reveals after 200ms delay on hover) */}
+              <div
+                className={`absolute inset-0 bg-[#182233]/92 backdrop-blur-xs p-6 flex flex-col items-center justify-center text-center transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-hover:delay-200 group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto ${
+                  isActive
+                    ? "opacity-100 translate-y-0 pointer-events-auto"
+                    : "opacity-0 translate-y-2 pointer-events-none"
+                }`}
+              >
                 <h3 className="text-lg font-bold text-white tracking-tight">
                   {tutor.name}
                 </h3>

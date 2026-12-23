@@ -75,7 +75,7 @@ export default function Hero() {
         className="relative flex items-center justify-center min-h-[380px] sm:min-h-[500px] z-20 overflow-hidden sm:overflow-visible w-full py-4"
         aria-label="Tuition Overview Banner"
       >
-        <div className="relative w-[300px] h-[300px] sm:w-[440px] sm:h-[440px] flex items-center justify-center">
+        <div className="relative w-[270px] h-[270px] sm:w-[440px] sm:h-[440px] max-w-full flex items-center justify-center">
           {/* Green Circular Background Disk */}
           <div className="absolute w-[260px] h-[260px] sm:w-[390px] sm:h-[390px] rounded-full bg-gradient-to-br from-[#02ba7c] to-[#00a46b] shadow-2xl shadow-[#02b378]/30 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10" />
 
